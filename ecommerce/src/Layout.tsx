@@ -41,7 +41,7 @@ const Layout = () => {
               Home
             </NavLink>
 
-            <NavLink
+            {/* <NavLink
               to="/about"
               className={({ isActive }) =>
                 `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300
@@ -51,6 +51,18 @@ const Layout = () => {
               }
             >
               About
+            </NavLink> */}
+
+            <NavLink
+              to="/orders"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300
+                ${isActive
+                  ? 'bg-white/15 text-purple-300 shadow-inner'
+                  : 'text-gray-300 hover:text-white hover:bg-white/10'}`
+              }
+            >
+              Orders
             </NavLink>
 
           </div>

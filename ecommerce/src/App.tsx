@@ -7,6 +7,7 @@ import Layout from './Layout'
 import ViewProduct from './ViewProduct'
 import AddProduct from './AddProduct'
 import CartPage from './CartPage'
+import Orders from './Orders'
 
 function App() {
  
@@ -17,6 +18,7 @@ function App() {
          <Route path='/' element={<Layout />}>
                <Route path="/" element={<Home />} />
               <Route path='/about' element={<About />}  />
+              <Route path='/orders' element={<Orders />}  />
 
               <Route path='/product/:id' element={<ViewProduct />}/>
               <Route path='/add/:id?' element={<AddProduct />}/>
