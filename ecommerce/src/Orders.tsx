@@ -18,6 +18,9 @@ interface OrderItem {
     };
 }
 
+const username = localStorage.getItem("username") as string
+const password = localStorage.getItem("password") as string
+
 interface Order {
     Id: string;
     name: string;
@@ -45,8 +48,13 @@ const Orders = () => {
             const response = await axios.get(
                 `${API_URL}/api/orders/getByEmail`,
                 {
-                    params: { email }
+                    params: { email },
+                    auth : {
+                        username,
+                        password
+                    }
                 }
+
             )
 
             setOrders(response.data.data || [])

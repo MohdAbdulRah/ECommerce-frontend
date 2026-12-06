@@ -1,10 +1,18 @@
 
 import React, { useContext } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import CartContext from './CartContext'
 
 const Layout = () => {
   const {cart,setCart} = useContext(CartContext);
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    localStorage.removeItem('username');
+    localStorage.removeItem('password');
+    setCart([]); // so the next user doesn't inherit this cart
+    navigate('/login', { replace: true });
+  };
+
   return (
     <div className="min-h-screen relative overflow-hidden bg-[#080b18] text-white">
 
@@ -99,6 +107,31 @@ const Layout = () => {
               {cart.length}
             </span>
           </Link>
+
+          <button
+    onClick={handleLogout}
+    className="flex items-center gap-2 px-4 py-2.5 rounded-xl
+      border border-red-400/30 bg-red-500/10 text-sm font-medium text-red-300
+      transition-all duration-300
+      hover:bg-red-500/25 hover:text-red-200 hover:scale-105"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" y1="12" x2="9" y2="12" />
+    </svg>
+    Logout
+  </button>
 
         </nav>
       </header>
