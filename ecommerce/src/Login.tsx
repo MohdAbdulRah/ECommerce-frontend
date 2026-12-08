@@ -29,8 +29,8 @@ const Login = () => {
             );
 
             if (response.status === 200 && response.data.status === 1) {
-                localStorage.setItem('username', username);
-                localStorage.setItem('password', password);
+                localStorage.setItem('token', response.data.data);
+                
                 navigate('/');
             } else {
                 setError('Invalid username or password');

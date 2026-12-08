@@ -21,16 +21,29 @@ const Home = () => {
     const [searchKeyWord,setSearchKeyWord] = useState<string>('')
     const navigate = useNavigate();
      const fetchProducts = async () => {
-            try {
-                const response = await getProducts();
-                setProducts(response);
-                setAllProducts(response);
-            } catch (error) {
-                console.error("Failed to fetch products:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
+    try {
+        const response = await getProducts();
+
+        console.log("Complete API Response:", response);
+
+        console.log("First Product:", response[0]);
+
+        console.log("Image Path:", response[0]?.image);
+
+        console.log(
+            "Complete Image URL:",
+            `${API_URL}${response[0]?.image}`
+        );
+
+        setProducts(response);
+        setAllProducts(response);
+
+    } catch (error) {
+        console.error("Failed to fetch products:", error);
+    } finally {
+        setLoading(false);
+    }
+};
     useEffect(() => {
        
 

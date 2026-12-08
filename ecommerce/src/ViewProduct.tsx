@@ -11,6 +11,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 const ViewProduct = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const token = localStorage.getItem("token")
 
     const [product, setProduct] = useState<product | null>(null);
     const [loading, setLoading] = useState(true);
@@ -41,7 +42,12 @@ const ViewProduct = () => {
 
     const deleteProduct = async () => {
         const response = await axios.delete(
-            `${API_URL}/api/products/delete/${id}`
+            `${API_URL}/api/products/delete/${id}`,
+            {
+                headers : {
+                    Authorization : `Bearer ${token}`
+                }
+            }
         );
         console.log(response.data);
         navigate("/");

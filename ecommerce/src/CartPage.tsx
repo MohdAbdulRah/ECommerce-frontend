@@ -6,8 +6,7 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-const username = localStorage.getItem("username") as string
-const password = localStorage.getItem("password") as string
+const token = localStorage.getItem("token")
 const CartPage = () => {
     const context = useContext(CartContext);
     const [openDialog,setOpenDialog] = useState(false);
@@ -30,10 +29,9 @@ const CartPage = () => {
             })),
             
         },{
-            auth: {
-         username,
-         password
-       }
+            headers : {
+                Authorization : `Bearer ${token}`
+            }
         });
 
         if (response.status === 200) {

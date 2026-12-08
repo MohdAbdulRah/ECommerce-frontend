@@ -1,10 +1,10 @@
 import React from "react"
 import { Navigate, Outlet } from "react-router-dom"
 const ProtectedRoute = () => {
-   const username = localStorage.getItem("username")
-   const password = localStorage.getItem("password")
+   const token = localStorage.getItem("token")
+  
 
-   if(username && password){
+   if(token){
       return <Outlet />
    }
 

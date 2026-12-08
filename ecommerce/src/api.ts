@@ -5,14 +5,12 @@ import type { product } from "./productsInterfaces";
 
 const API_URL = import.meta.env.VITE_API_URL
 
-const username = localStorage.getItem("username") as string
-const password = localStorage.getItem("password") as string
+const token = localStorage.getItem("token")
 export const getProducts = async () => {
     
     const response = await axios.get(`${API_URL}/api/products/get`,{
-       auth : {
-         username,
-         password
+       headers : {
+        Authorization : `Bearer ${token}`
        }
     })
     console.log(response.data);
@@ -21,9 +19,8 @@ export const getProducts = async () => {
 
 export const getProductById = async (productId : string) => {
     const response = await axios.get(`${API_URL}/api/products/getById/${productId}`,{
-        auth : {
-         username,
-         password
+        headers : {
+        Authorization : `Bearer ${token}`
        }
     })
     console.log(response.data)
@@ -32,9 +29,8 @@ export const getProductById = async (productId : string) => {
 
 export const getProductsByKeyword = async (keyword : string) =>  {
     const response = await axios.get(`${API_URL}/api/products/search?keyword=${keyword}`,{
-        auth :  {
-         username,
-         password
+        headers :  {
+        Authorization : `Bearer ${token}`
        }
     })
     console.log(response.data);

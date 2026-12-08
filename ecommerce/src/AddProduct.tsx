@@ -6,7 +6,7 @@ import { getProductById } from './api';
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL;
-
+const token = localStorage.getItem("token")
 const AddProduct = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -33,23 +33,63 @@ const AddProduct = () => {
         }
     }, [id]);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+ 
+
+
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
         setSaving(true);
 
-        // Keep your existing FormData and Axios logic here.
+        const formData = new FormData();
 
-        // After successful response:
-        navigate(id ? `/product/${id}` : '/');
+        // Send complete product object
+        formData.append(
+            "product",
+            new Blob(
+                [JSON.stringify(product)],
+                { type: "application/json" }
+            )
+        );
+
+        // Send image only if a new image is selected
+        if (imageFile) {
+            formData.append("image", imageFile);
+        }
+
+        const response = id
+            ? await axios.put(
+                `${API_URL}/api/products/update/${id}`,
+                formData,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            : await axios.post(
+                `${API_URL}/api/products/save`,
+                formData,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+        console.log("API Response:", response.data);
+
+        navigate("/");
 
     } catch (error) {
-        console.error("Failed to save product:", error);
+        console.error("Failed to save/update product:", error);
     } finally {
         setSaving(false);
     }
 };
+
+
 
     const fetchProduct = async (productId: string) => {
         const response = await getProductById(productId);

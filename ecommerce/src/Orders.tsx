@@ -18,8 +18,7 @@ interface OrderItem {
     };
 }
 
-const username = localStorage.getItem("username") as string
-const password = localStorage.getItem("password") as string
+const token = localStorage.getItem("token")
 
 interface Order {
     Id: string;
@@ -49,9 +48,8 @@ const Orders = () => {
                 `${API_URL}/api/orders/getByEmail`,
                 {
                     params: { email },
-                    auth : {
-                        username,
-                        password
+                    headers : {
+                        Authorization : `Bearer ${token}`
                     }
                 }
 
